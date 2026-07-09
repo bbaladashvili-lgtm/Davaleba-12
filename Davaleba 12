@@ -1,0 +1,95 @@
+UserCard.jsx
+function UserCard({ name, age, role, skills, photo }) {
+  return (
+    <div className={role === "Admin" ? "card admin" : "card"}>
+      <img src={photo} alt={name} width="200" />
+      <h2>{name}</h2>
+      <p>Age: {age}</p>
+      <p>Role: {role}</p>
+      <h3>Skills:</h3>
+      <ul>
+        {skills.map((skill, index) => (
+          <li key={index}>{skill}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default UserCard;
+App.jsx
+import UserCard from "./UserCard";
+
+function App() {
+  const users = [
+    {
+      id: 1,
+      name: "Giorgi",
+      age: 29,
+      role: "Admin",
+      skills: ["React", "JavaScript", "CSS"],
+      photo: "https://picsum.photos/200?random=1",
+    },
+    {
+      id: 2,
+      name: "Tom",
+      age: 22,
+      role: "User",
+      skills: ["HTML", "CSS"],
+      photo: "https://picsum.photos/200?random=2",
+    },
+    {
+      id: 3,
+      name: "Emma",
+      age: 24,
+      role: "User",
+      skills: ["JavaScript", "React"],
+      photo: "https://picsum.photos/200?random=3",
+    },
+    {
+      id: 4,
+      name: "Lana",
+      age: 28,
+      role: "Admin",
+      skills: ["Node.js", "MongoDB"],
+      photo: "https://picsum.photos/200?random=4",
+    },
+  ];
+
+  return (
+    <div>
+      {users.map((user) => (
+        <UserCard
+          key={user.id}
+          id={user.id}
+          name={user.name}
+          age={user.age}
+          role={user.role}
+          skills={user.skills}
+          photo={user.photo}
+        />
+      ))}
+    </div>
+  );
+}
+
+export default App;
+Style.css
+.card {
+  width: 250px;
+  padding: 15px;
+  margin: 15px;
+  border-radius: 10px;
+  border: 2px solid gray;
+  background-color: lightblue;
+}
+
+.admin {
+  background-color: gold;
+  border: 3px solid red;
+}
+
+img {
+  width: 100%;
+  border-radius: 10px;
+}
